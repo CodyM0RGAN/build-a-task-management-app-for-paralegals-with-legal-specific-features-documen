@@ -19,25 +19,50 @@ const ensureEnvDefaults = (mode: string) => {
     }
   }
 
-  const backendPort =
-    mergedEnv.PORT_BACKEND ||
-    rootEnv.PORT_BACKEND ||
-    process.env.PORT_BACKEND ||
-    "8000"
-  const backendUrl =
-    mergedEnv.BACKEND_URL ||
-    rootEnv.BACKEND_URL ||
-    `http://localhost:${backendPort}`
+  const resolveEnvValue = (
+    value: string | undefined,
+    seen: Set<string> = new Set(),
+  ): string | undefined => {
+    if (!value) return value
 
-  const mailcatcherPort =
-    mergedEnv.MAILCATCHER_HTTP_PORT ||
-    rootEnv.MAILCATCHER_HTTP_PORT ||
-    process.env.MAILCATCHER_HTTP_PORT ||
-    "1080"
+    return value.replace(/\$\{([^}]+)\}/g, (match, name: string) => {
+      const key = name.trim()
+      if (seen.has(key)) {
+        return match
+      }
+
+      const replacement = mergedEnv[key]
+      if (typeof replacement !== "string") {
+        return match
+      }
+
+      seen.add(key)
+      const resolved = resolveEnvValue(replacement, seen)
+      seen.delete(key)
+
+      if (typeof resolved === "string") {
+        mergedEnv[key] = resolved
+        return resolved
+      }
+
+      return match
+    })
+  }
+
+  for (const [key, value] of Object.entries(mergedEnv)) {
+    const resolvedValue = resolveEnvValue(value)
+    if (typeof resolvedValue === "string") {
+      mergedEnv[key] = resolvedValue
+    }
+  }
+
+  const backendPort = mergedEnv.PORT_BACKEND || "8000"
+  const backendUrl =
+    mergedEnv.BACKEND_URL || `http://localhost:${backendPort}`
+
+  const mailcatcherPort = mergedEnv.MAILCATCHER_HTTP_PORT || "1080"
   const mailcatcherUrl =
-    mergedEnv.MAILCATCHER_URL ||
-    rootEnv.MAILCATCHER_URL ||
-    `http://localhost:${mailcatcherPort}`
+    mergedEnv.MAILCATCHER_URL || `http://localhost:${mailcatcherPort}`
 
   if (!mergedEnv.VITE_API_URL) {
     mergedEnv.VITE_API_URL = backendUrl
