@@ -1,0 +1,766 @@
+{
+  "project_uid": "492179d316714c98a2021f88bfc6a774",
+  "project_name": "Build a task management app for paralegals with legal-specific features, documen",
+  "slug": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+  "template": {
+    "template_id": "fullstack_fastapi",
+    "display_name": "Full Stack FastAPI Template",
+    "repo_url": "https://github.com/CodyM0RGAN/fullstack_fastapi",
+    "description": "Production-grade FastAPI + Postgres + Traefik + Frontend stack with Docker.",
+    "category": "app",
+    "tags": [
+      "fastapi",
+      "python",
+      "postgres",
+      "traefik",
+      "docker"
+    ],
+    "healthcheck_path": "/health",
+    "default_ports": [
+      80,
+      443
+    ],
+    "is_active": true,
+    "recommended": true,
+    "created_at": "2025-10-14T19:36:12.548595+00:00",
+    "updated_at": "2025-10-16T09:32:23.140021+00:00"
+  },
+  "repo": {
+    "upstream_url": "https://github.com/CodyM0RGAN/fullstack_fastapi",
+    "clone_stdout": "",
+    "clone_stderr": "Cloning into '/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen'...\n",
+    "cloned_at": "2025-12-05T15:00:41.106295+00:00",
+    "commit": "3b8ce7ea96af5b45c185949c9e9ae7cef84935f9",
+    "origin_url": "https://github.com/CodyM0RGAN/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen.git",
+    "branch": "main"
+  },
+  "workspace": {
+    "path": "/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+    "created_at": "2025-12-05T15:00:41.106295+00:00"
+  },
+  "runtime": {
+    "mode": "compose",
+    "compose_file": "/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.yml",
+    "compose_files": [
+      "/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.yml",
+      "/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.override.yml"
+    ],
+    "containers": [
+      {
+        "id": "fa48feed00cf023dc71409cb64db79e023be665496f91ed4eae6dddf805a9a7f",
+        "name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-adminer-1",
+        "status": "running",
+        "image": "adminer",
+        "ports": [
+          {
+            "host": "0.0.0.0",
+            "host_port": 9080,
+            "container_port": 8080,
+            "protocol": "tcp"
+          },
+          {
+            "host": "::",
+            "host_port": 9080,
+            "container_port": 8080,
+            "protocol": "tcp"
+          }
+        ],
+        "mounts": [],
+        "workspace_mount": false
+      },
+      {
+        "id": "efa6d0c70bd3fea2ef5639ecee4a6c11f7aac307954af116986513c33696b7c1",
+        "name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-backend-1",
+        "status": "running",
+        "image": "backend:latest",
+        "ports": [
+          {
+            "host": "0.0.0.0",
+            "host_port": 8001,
+            "container_port": 8001,
+            "protocol": "tcp"
+          },
+          {
+            "host": "::",
+            "host_port": 8001,
+            "container_port": 8001,
+            "protocol": "tcp"
+          }
+        ],
+        "mounts": [
+          {
+            "type": "bind",
+            "source": "/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/backend/htmlcov",
+            "destination": "/app/htmlcov",
+            "mode": "rw",
+            "rw": true
+          }
+        ],
+        "workspace_mount": true
+      },
+      {
+        "id": "096a33013b3b641424e9835ec3de54f6cb7388900707658c1a613c1c904b02c4",
+        "name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-db-1",
+        "status": "running",
+        "image": "postgres:17",
+        "ports": [
+          {
+            "host": "0.0.0.0",
+            "host_port": 5433,
+            "container_port": 5432,
+            "protocol": "tcp"
+          },
+          {
+            "host": "::",
+            "host_port": 5433,
+            "container_port": 5432,
+            "protocol": "tcp"
+          }
+        ],
+        "mounts": [
+          {
+            "type": "volume",
+            "source": "/var/lib/docker/volumes/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_app-db-data/_data",
+            "destination": "/var/lib/postgresql/data/pgdata",
+            "mode": "z",
+            "rw": true
+          },
+          {
+            "type": "volume",
+            "source": "/var/lib/docker/volumes/dbd0747260f7afa6eb45201a067e4dda4920b52e09aab4a493a7a7dc60eae109/_data",
+            "destination": "/var/lib/postgresql/data",
+            "mode": "",
+            "rw": true
+          }
+        ],
+        "workspace_mount": false
+      },
+      {
+        "id": "a84637660b16b6a06b9b386ffa25478a3394014556a58293663d17242fd36d48",
+        "name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-frontend-1",
+        "status": "running",
+        "image": "frontend:latest",
+        "ports": [
+          {
+            "host": "0.0.0.0",
+            "host_port": 5174,
+            "container_port": 80,
+            "protocol": "tcp"
+          },
+          {
+            "host": "::",
+            "host_port": 5174,
+            "container_port": 80,
+            "protocol": "tcp"
+          }
+        ],
+        "mounts": [],
+        "workspace_mount": false
+      },
+      {
+        "id": "ce335c03ecd659a5429c38c72a437dea9fd63917327fba60c5c563a20c5157b1",
+        "name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-mailcatcher-1",
+        "status": "running",
+        "image": "schickling/mailcatcher",
+        "ports": [
+          {
+            "host": "0.0.0.0",
+            "host_port": 1025,
+            "container_port": 1025,
+            "protocol": "tcp"
+          },
+          {
+            "host": "::",
+            "host_port": 1025,
+            "container_port": 1025,
+            "protocol": "tcp"
+          },
+          {
+            "host": "0.0.0.0",
+            "host_port": 1080,
+            "container_port": 1080,
+            "protocol": "tcp"
+          },
+          {
+            "host": "::",
+            "host_port": 1080,
+            "container_port": 1080,
+            "protocol": "tcp"
+          }
+        ],
+        "mounts": [],
+        "workspace_mount": false
+      },
+      {
+        "id": "d15cc1b58ddcd6db0c0ea453ceb79df473dbb9dea57598ad348262c21b54022a",
+        "name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-playwright-1",
+        "status": "exited",
+        "image": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-playwright",
+        "ports": [],
+        "mounts": [
+          {
+            "type": "bind",
+            "source": "/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/frontend/blob-report",
+            "destination": "/app/blob-report",
+            "mode": "rw",
+            "rw": true
+          },
+          {
+            "type": "bind",
+            "source": "/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/frontend/test-results",
+            "destination": "/app/test-results",
+            "mode": "rw",
+            "rw": true
+          }
+        ],
+        "workspace_mount": true
+      },
+      {
+        "id": "1a2a433a26793acfd1b530a7954df1e3e7277ffce899313684525ccd864c0c38",
+        "name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-proxy-1",
+        "status": "running",
+        "image": "traefik:3.0",
+        "ports": [
+          {
+            "host": "0.0.0.0",
+            "host_port": 80,
+            "container_port": 80,
+            "protocol": "tcp"
+          },
+          {
+            "host": "::",
+            "host_port": 80,
+            "container_port": 80,
+            "protocol": "tcp"
+          },
+          {
+            "host": "0.0.0.0",
+            "host_port": 8090,
+            "container_port": 8081,
+            "protocol": "tcp"
+          },
+          {
+            "host": "::",
+            "host_port": 8090,
+            "container_port": 8081,
+            "protocol": "tcp"
+          }
+        ],
+        "mounts": [
+          {
+            "type": "bind",
+            "source": "/var/run/docker.sock",
+            "destination": "/var/run/docker.sock",
+            "mode": "rw",
+            "rw": true
+          }
+        ],
+        "workspace_mount": false
+      }
+    ],
+    "raw_ps": [
+      {
+        "Command": "\"entrypoint.sh docke…\"",
+        "CreatedAt": "2025-12-05 15:00:47 +0000 UTC",
+        "ExitCode": 0,
+        "Health": "",
+        "ID": "fa48feed00cf",
+        "Image": "adminer",
+        "Labels": "com.docker.compose.service=adminer,traefik.docker.network=traefik-public,traefik.enable=true,traefik.http.routers.full-stack-fastapi-project-adminer-http.rule=Host(`adminer.localhost`),traefik.http.routers.full-stack-fastapi-project-adminer-https.tls=true,traefik.http.routers.full-stack-fastapi-project-adminer-https.tls.certresolver=le,traefik.http.services.full-stack-fastapi-project-adminer.loadbalancer.server.port=8080,com.docker.compose.project=build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,com.docker.compose.version=2.31.0,desktop.docker.io/ports/8080/tcp=:9080,traefik.http.routers.full-stack-fastapi-project-adminer-http.entrypoints=http,traefik.http.routers.full-stack-fastapi-project-adminer-https.entrypoints=https,com.docker.compose.config-hash=0261ff2c40ed196ee02e8a18044a71a494b41c58b81d8cc86bb52b07797ecd1f,com.docker.compose.depends_on=db:service_started:false,desktop.docker.io/ports.scheme=v2,traefik.constraint-label=traefik-public,traefik.http.routers.full-stack-fastapi-project-adminer-http.middlewares=https-redirect,traefik.http.routers.full-stack-fastapi-project-adminer-https.rule=Host(`adminer.localhost`),com.docker.compose.container-number=1,com.docker.compose.image=sha256:b1d44e230bed34ff218882f2884e1e78f9659d968d3230a3974d9018172783ea,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.yml,/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.override.yml,com.docker.compose.project.working_dir=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+        "LocalVolumes": "0",
+        "Mounts": "",
+        "Name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-adminer-1",
+        "Names": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-adminer-1",
+        "Networks": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_default,build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_traefik-public",
+        "Ports": "0.0.0.0:9080->8080/tcp, [::]:9080->8080/tcp",
+        "Project": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+        "Publishers": [
+          {
+            "URL": "0.0.0.0",
+            "TargetPort": 8080,
+            "PublishedPort": 9080,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "::",
+            "TargetPort": 8080,
+            "PublishedPort": 9080,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "12 seconds ago",
+        "Service": "adminer",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 11 seconds"
+      },
+      {
+        "Command": "\"fastapi run --reloa…\"",
+        "CreatedAt": "2025-12-05 15:00:47 +0000 UTC",
+        "ExitCode": 0,
+        "Health": "starting",
+        "ID": "efa6d0c70bd3",
+        "Image": "backend:latest",
+        "Labels": "desktop.docker.io/binds/0/Source=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/backend/htmlcov,desktop.docker.io/binds/0/Target=/app/htmlcov,traefik.enable=true,traefik.http.routers.full-stack-fastapi-project-backend-http.entrypoints=http,com.docker.compose.service=backend,com.docker.compose.image=sha256:38dbfaba64961e66351004ceb44a4452616bab759999088b84da5982b56c3225,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.yml,/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.override.yml,com.docker.compose.version=2.31.0,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8001/tcp=:8001,traefik.http.routers.full-stack-fastapi-project-backend-https.entrypoints=https,com.docker.compose.container-number=1,traefik.http.services.full-stack-fastapi-project-backend.loadbalancer.server.port=8001,traefik.http.routers.full-stack-fastapi-project-backend-https.tls.certresolver=le,traefik.constraint-label=traefik-public,traefik.http.routers.full-stack-fastapi-project-backend-http.rule=Host(`api.localhost`),traefik.http.routers.full-stack-fastapi-project-backend-https.rule=Host(`api.localhost`),com.docker.compose.config-hash=4f2d22f421d5773443fdc71805f58096bf86c060d9b0348552430ef6cf62bf85,com.docker.compose.project=build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,com.docker.compose.project.working_dir=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,desktop.docker.io/binds/0/SourceKind=hostFile,traefik.docker.network=traefik-public,traefik.http.routers.full-stack-fastapi-project-backend-http.middlewares=https-redirect,traefik.http.routers.full-stack-fastapi-project-backend-https.tls=true,com.docker.compose.depends_on=db:service_healthy:true,prestart:service_completed_successfully:false",
+        "LocalVolumes": "0",
+        "Mounts": "/app/docker_da…",
+        "Name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-backend-1",
+        "Names": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-backend-1",
+        "Networks": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_default,build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_traefik-public",
+        "Ports": "0.0.0.0:8001->8001/tcp, :::8001->8001/tcp",
+        "Project": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+        "Publishers": [
+          {
+            "URL": "0.0.0.0",
+            "TargetPort": 8001,
+            "PublishedPort": 8001,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "::",
+            "TargetPort": 8001,
+            "PublishedPort": 8001,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "12 seconds ago",
+        "Service": "backend",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up Less than a second (health: starting)"
+      },
+      {
+        "Command": "\"docker-entrypoint.s…\"",
+        "CreatedAt": "2025-12-05 15:00:46 +0000 UTC",
+        "ExitCode": 0,
+        "Health": "healthy",
+        "ID": "096a33013b3b",
+        "Image": "postgres:17",
+        "Labels": "com.docker.compose.depends_on=,com.docker.compose.image=sha256:b480430782a9bd1c8a6835fb5b70f89f34a70132c2f6182e534f65688bce063b,com.docker.compose.project=build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,com.docker.compose.project.config_files=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.yml,/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.override.yml,com.docker.compose.project.working_dir=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5432/tcp=:5433,com.docker.compose.config-hash=8da34e964a718c52f0551b9852113af935a77e9237de21577b74f87bf805d980,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.service=db,com.docker.compose.version=2.31.0",
+        "LocalVolumes": "2",
+        "Mounts": "dbd0747260f7af…,build-a-task-m…",
+        "Name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-db-1",
+        "Names": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-db-1",
+        "Networks": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_default",
+        "Ports": "0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp",
+        "Project": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+        "Publishers": [
+          {
+            "URL": "0.0.0.0",
+            "TargetPort": 5432,
+            "PublishedPort": 5433,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "::",
+            "TargetPort": 5432,
+            "PublishedPort": 5433,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "13 seconds ago",
+        "Service": "db",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 11 seconds (healthy)"
+      },
+      {
+        "Command": "\"/docker-entrypoint.…\"",
+        "CreatedAt": "2025-12-05 15:00:46 +0000 UTC",
+        "ExitCode": 0,
+        "Health": "",
+        "ID": "a84637660b16",
+        "Image": "frontend:latest",
+        "Labels": "com.docker.compose.project.working_dir=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,desktop.docker.io/ports/80/tcp=:5174,traefik.docker.network=traefik-public,traefik.http.routers.full-stack-fastapi-project-frontend-https.entrypoints=https,traefik.http.routers.full-stack-fastapi-project-frontend-https.tls.certresolver=le,traefik.constraint-label=traefik-public,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:cf074c4fc7a6f46af6c3d83a021a17bf5c49fbc8d109668856afbabec9de647d,com.docker.compose.oneoff=False,com.docker.compose.project=build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,com.docker.compose.version=2.31.0,maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>,traefik.http.routers.full-stack-fastapi-project-frontend-http.entrypoints=http,com.docker.compose.config-hash=0a32b47e684ad185ca7984341c54248f17de95044683821b40dd2cbf26424513,com.docker.compose.service=frontend,traefik.http.routers.full-stack-fastapi-project-frontend-http.middlewares=https-redirect,traefik.http.routers.full-stack-fastapi-project-frontend-https.rule=Host(`dashboard.localhost`),traefik.http.routers.full-stack-fastapi-project-frontend-https.tls=true,traefik.http.services.full-stack-fastapi-project-frontend.loadbalancer.server.port=80,com.docker.compose.project.config_files=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.yml,/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.override.yml,desktop.docker.io/ports.scheme=v2,traefik.enable=true,traefik.http.routers.full-stack-fastapi-project-frontend-http.rule=Host(`dashboard.localhost`)",
+        "LocalVolumes": "0",
+        "Mounts": "",
+        "Name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-frontend-1",
+        "Names": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-frontend-1",
+        "Networks": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_default,build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_traefik-public",
+        "Ports": "0.0.0.0:5174->80/tcp, [::]:5174->80/tcp",
+        "Project": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+        "Publishers": [
+          {
+            "URL": "0.0.0.0",
+            "TargetPort": 80,
+            "PublishedPort": 5174,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "::",
+            "TargetPort": 80,
+            "PublishedPort": 5174,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "13 seconds ago",
+        "Service": "frontend",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 11 seconds"
+      },
+      {
+        "Command": "\"sh -c 'mailcatcher …\"",
+        "CreatedAt": "2025-12-05 15:00:46 +0000 UTC",
+        "ExitCode": 0,
+        "Health": "",
+        "ID": "ce335c03ecd6",
+        "Image": "schickling/mailcatcher",
+        "Labels": "com.docker.compose.service=mailcatcher,desktop.docker.io/ports/1025/tcp=:1025,com.docker.compose.oneoff=False,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/1080/tcp=:1080,maintainer=Johannes Schickling <schickling.j@gmail.com>,com.docker.compose.config-hash=3d0dc79adeb835815d6fce70485a5287de64442c7ace9e0d5f183ff0427090b2,com.docker.compose.depends_on=,com.docker.compose.project.config_files=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.yml,/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.override.yml,com.docker.compose.project.working_dir=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,com.docker.compose.version=2.31.0,com.docker.compose.container-number=1,com.docker.compose.image=sha256:55ed289525a565f7587b138a423705267eb34eda1ec8d35acd6dc7966a933e84,com.docker.compose.project=build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+        "LocalVolumes": "0",
+        "Mounts": "",
+        "Name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-mailcatcher-1",
+        "Names": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-mailcatcher-1",
+        "Networks": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_default",
+        "Ports": "0.0.0.0:1025->1025/tcp, :::1025->1025/tcp, 0.0.0.0:1080->1080/tcp, :::1080->1080/tcp",
+        "Project": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+        "Publishers": [
+          {
+            "URL": "0.0.0.0",
+            "TargetPort": 1025,
+            "PublishedPort": 1025,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "::",
+            "TargetPort": 1025,
+            "PublishedPort": 1025,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "0.0.0.0",
+            "TargetPort": 1080,
+            "PublishedPort": 1080,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "::",
+            "TargetPort": 1080,
+            "PublishedPort": 1080,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "13 seconds ago",
+        "Service": "mailcatcher",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 11 seconds"
+      },
+      {
+        "Command": "\"/bin/bash\"",
+        "CreatedAt": "2025-12-05 15:00:47 +0000 UTC",
+        "ExitCode": 0,
+        "Health": "",
+        "ID": "d15cc1b58ddc",
+        "Image": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-playwright",
+        "Labels": "desktop.docker.io/binds/0/Target=/app/blob-report,desktop.docker.io/binds/1/Source=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/frontend/test-results,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.ref.name=ubuntu,desktop.docker.io/binds/1/Target=/app/test-results,com.docker.compose.config-hash=ebf157dccdb19bff67b1ae4ea331c40bb234bdf2a768a70f51a9e8c27d06b289,com.docker.compose.depends_on=backend:service_started:false,mailcatcher:service_started:false,com.docker.compose.oneoff=False,com.docker.compose.service=playwright,com.docker.compose.version=2.31.0,com.docker.compose.project.config_files=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.yml,/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.override.yml,com.docker.compose.project.working_dir=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/ports/9323/tcp=:9323,org.opencontainers.image.version=24.04,com.docker.compose.container-number=1,com.docker.compose.image=sha256:bcb815b581aec9ceb6d71cfb4f17d63e637fa4e5352eddb15ceca50a4ba9d566,com.docker.compose.project=build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,desktop.docker.io/binds/0/Source=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/frontend/blob-report,desktop.docker.io/binds/0/SourceKind=hostFile",
+        "LocalVolumes": "0",
+        "Mounts": "/app/docker_da…,/app/docker_da…",
+        "Name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-playwright-1",
+        "Names": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-playwright-1",
+        "Networks": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_default",
+        "Ports": "0.0.0.0:9323->9323/tcp, :::9323->9323/tcp",
+        "Project": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+        "Publishers": [
+          {
+            "URL": "0.0.0.0",
+            "TargetPort": 9323,
+            "PublishedPort": 9323,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "::",
+            "TargetPort": 9323,
+            "PublishedPort": 9323,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "12 seconds ago",
+        "Service": "playwright",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up Less than a second"
+      },
+      {
+        "Command": "\"/entrypoint.sh --pr…\"",
+        "CreatedAt": "2025-12-05 15:00:46 +0000 UTC",
+        "ExitCode": 0,
+        "Health": "",
+        "ID": "1a2a433a2679",
+        "Image": "traefik:3.0",
+        "Labels": "org.opencontainers.image.version=v3.0.4,com.docker.compose.project.config_files=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.yml,/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen/docker-compose.override.yml,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.documentation=https://docs.traefik.io,desktop.docker.io/binds/0/Source=/var/run/docker.sock,org.opencontainers.image.description=A modern reverse-proxy,org.opencontainers.image.source=https://github.com/traefik/traefik,org.opencontainers.image.title=Traefik,traefik.enable=true,com.docker.compose.container-number=1,com.docker.compose.project.working_dir=/app/docker_data/workdir/workspaces/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,com.docker.compose.service=proxy,com.docker.compose.version=2.31.0,org.opencontainers.image.url=https://traefik.io,org.opencontainers.image.vendor=Traefik Labs,com.docker.compose.oneoff=False,com.docker.compose.project=build-a-task-management-app-for-paralegals-with-legal-specific-features-documen,desktop.docker.io/binds/0/SourceKind=dockerSocketProxied,desktop.docker.io/binds/0/Target=/var/run/docker.sock,desktop.docker.io/ports/80/tcp=:80,com.docker.compose.config-hash=0d522e5c202b9baa8be5e03c5a2af756abf86b146f88822c90578035587a850e,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a208c74fd80a566d4ea376053bff73d31616d7af3f1465a7747b8b89ee34d97e,desktop.docker.io/ports/8081/tcp=:8090,traefik.constraint-label=traefik-public,traefik.http.middlewares.https-redirect.contenttype.autodetect=false",
+        "LocalVolumes": "0",
+        "Mounts": "/run/host-serv…",
+        "Name": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-proxy-1",
+        "Names": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen-proxy-1",
+        "Networks": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_default,build-a-task-management-app-for-paralegals-with-legal-specific-features-documen_traefik-public",
+        "Ports": "0.0.0.0:80->80/tcp, :::80->80/tcp, 0.0.0.0:8090->8081/tcp, [::]:8090->8081/tcp",
+        "Project": "build-a-task-management-app-for-paralegals-with-legal-specific-features-documen",
+        "Publishers": [
+          {
+            "URL": "0.0.0.0",
+            "TargetPort": 80,
+            "PublishedPort": 80,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "::",
+            "TargetPort": 80,
+            "PublishedPort": 80,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "0.0.0.0",
+            "TargetPort": 8081,
+            "PublishedPort": 8090,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "::",
+            "TargetPort": 8081,
+            "PublishedPort": 8090,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "13 seconds ago",
+        "Service": "proxy",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 11 seconds"
+      }
+    ],
+    "port_allocations": [
+      {
+        "service_name": "adminer",
+        "container_port": 8080,
+        "requested_host_port": 9080,
+        "host_port": 9080,
+        "protocol": "tcp",
+        "metadata": {
+          "host_url": "http://127.0.0.1:9080/"
+        }
+      },
+      {
+        "service_name": "backend",
+        "container_port": 8001,
+        "requested_host_port": 8001,
+        "host_port": 8001,
+        "protocol": "tcp",
+        "metadata": {
+          "host_url": "http://127.0.0.1:8001/"
+        }
+      },
+      {
+        "service_name": "frontend",
+        "container_port": 80,
+        "requested_host_port": 5173,
+        "host_port": 5174,
+        "protocol": "tcp",
+        "metadata": {
+          "host_url": "http://127.0.0.1:5174/"
+        }
+      },
+      {
+        "service_name": "proxy",
+        "container_port": 80,
+        "requested_host_port": 80,
+        "host_port": 80,
+        "protocol": "tcp",
+        "metadata": {
+          "host_url": "http://127.0.0.1:80/"
+        }
+      },
+      {
+        "service_name": "proxy",
+        "container_port": 8081,
+        "requested_host_port": 8090,
+        "host_port": 8090,
+        "protocol": "tcp",
+        "metadata": {
+          "host_url": "http://127.0.0.1:8090/"
+        }
+      },
+      {
+        "service_name": "db",
+        "container_port": 5432,
+        "requested_host_port": 5432,
+        "host_port": 5433,
+        "protocol": "tcp",
+        "metadata": {
+          "host_url": "http://127.0.0.1:5433/"
+        }
+      },
+      {
+        "service_name": "mailcatcher",
+        "container_port": 1080,
+        "requested_host_port": 1080,
+        "host_port": 1080,
+        "protocol": "tcp",
+        "metadata": {
+          "host_url": "http://127.0.0.1:1080/"
+        }
+      },
+      {
+        "service_name": "mailcatcher",
+        "container_port": 1025,
+        "requested_host_port": 1025,
+        "host_port": 1025,
+        "protocol": "tcp",
+        "metadata": {
+          "host_url": "http://127.0.0.1:1025/"
+        }
+      },
+      {
+        "service_name": "playwright",
+        "container_port": 9323,
+        "requested_host_port": 9323,
+        "host_port": 9323,
+        "protocol": "tcp",
+        "metadata": {
+          "host_url": "http://127.0.0.1:9323/"
+        }
+      }
+    ],
+    "service_urls": [
+      {
+        "service_name": "frontend",
+        "host_port": 5174,
+        "container_port": 80,
+        "requested_host_port": 5173,
+        "url": "http://127.0.0.1:5174/"
+      },
+      {
+        "service_name": "backend",
+        "host_port": 8001,
+        "container_port": 8001,
+        "requested_host_port": 8001,
+        "url": "http://127.0.0.1:8001/"
+      },
+      {
+        "service_name": "proxy",
+        "host_port": 8090,
+        "container_port": 8081,
+        "requested_host_port": 8090,
+        "url": "http://127.0.0.1:8090/"
+      },
+      {
+        "service_name": "proxy",
+        "host_port": 80,
+        "container_port": 80,
+        "requested_host_port": 80,
+        "url": "http://127.0.0.1:80/"
+      },
+      {
+        "service_name": "mailcatcher",
+        "host_port": 1025,
+        "container_port": 1025,
+        "requested_host_port": 1025,
+        "url": "http://127.0.0.1:1025/"
+      },
+      {
+        "service_name": "mailcatcher",
+        "host_port": 1080,
+        "container_port": 1080,
+        "requested_host_port": 1080,
+        "url": "http://127.0.0.1:1080/"
+      },
+      {
+        "service_name": "db",
+        "host_port": 5433,
+        "container_port": 5432,
+        "requested_host_port": 5432,
+        "url": "http://127.0.0.1:5433/"
+      },
+      {
+        "service_name": "adminer",
+        "host_port": 9080,
+        "container_port": 8080,
+        "requested_host_port": 9080,
+        "url": "http://127.0.0.1:9080/"
+      },
+      {
+        "service_name": "playwright",
+        "host_port": 9323,
+        "container_port": 9323,
+        "requested_host_port": 9323,
+        "url": "http://127.0.0.1:9323/"
+      }
+    ],
+    "primary_web_url": "http://127.0.0.1:5174/",
+    "workspace_mount_all": false
+  },
+  "discovered_ports": [
+    80,
+    1025,
+    1080,
+    5174,
+    5433,
+    8001,
+    8090,
+    9080,
+    9323
+  ],
+  "health_checks": [
+    {
+      "status": "failed",
+      "url": "http://127.0.0.1:80/health",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "status": "failed",
+      "url": "http://127.0.0.1:1025/health",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "status": "failed",
+      "url": "http://127.0.0.1:1080/health",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "status": "failed",
+      "url": "http://127.0.0.1:5174/health",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "status": "failed",
+      "url": "http://127.0.0.1:5433/health",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "status": "failed",
+      "url": "http://127.0.0.1:8001/health",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "status": "failed",
+      "url": "http://127.0.0.1:8090/health",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "status": "failed",
+      "url": "http://127.0.0.1:9080/health",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "status": "failed",
+      "url": "http://127.0.0.1:9323/health",
+      "error": "[Errno 111] Connection refused"
+    }
+  ],
+  "decision_notes": [
+    "selected template 'fullstack_fastapi' (recommended=True, tag_overlap=0, category_match=True)",
+    "configured origin remote https://github.com/CodyM0RGAN/build-a-task-management-app-for-paralegals-with-legal-specific-features-documen.git",
+    "inferred port exposure for service 'adminer': 9080:8080",
+    "inferred port exposure for service 'backend': 8001:8001",
+    "inferred port exposure for service 'frontend': 5173:80",
+    "created docker network 'traefik-public' to satisfy compose requirements",
+    "runtime detected: compose (docker-compose.yml)",
+    "warning: not all containers have the workspace mounted",
+    "port allocator reassigned frontend:80 to host 5174 (requested 5173)",
+    "port allocator reassigned db:5432 to host 5433 (requested 5432)",
+    "service endpoints (share in order, live web client first):\n  1. frontend -> http://127.0.0.1:5174/ (host 5174, container 80)\n  2. backend -> http://127.0.0.1:8001/ (host 8001, container 8001)\n  3. proxy -> http://127.0.0.1:8090/ (host 8090, container 8081)\n  4. proxy -> http://127.0.0.1:80/ (host 80, container 80)\n  5. mailcatcher -> http://127.0.0.1:1025/ (host 1025, container 1025)\n  6. mailcatcher -> http://127.0.0.1:1080/ (host 1080, container 1080)\n  7. db -> http://127.0.0.1:5433/ (host 5433, container 5432)\n  8. adminer -> http://127.0.0.1:9080/ (host 9080, container 8080)\n  9. playwright -> http://127.0.0.1:9323/ (host 9323, container 9323)",
+    "detected ports: [80, 1025, 1080, 5174, 5433, 8001, 8090, 9080, 9323]"
+  ],
+  "factory_started_at": "2025-12-05T15:00:37.069486+00:00",
+  "factory_completed_at": "2025-12-05T15:01:00.108442+00:00"
+}
