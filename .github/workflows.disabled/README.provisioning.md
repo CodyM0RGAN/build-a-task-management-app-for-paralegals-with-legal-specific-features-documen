@@ -1,0 +1,1 @@
+Initial provisioning renamed this directory to avoid GitHub workflow creation with limited tokens. Restore by moving files back to `.github/workflows/` once you have a Personal Access Token with the `workflow` scope.
